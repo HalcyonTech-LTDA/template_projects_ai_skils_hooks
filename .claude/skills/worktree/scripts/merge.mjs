@@ -48,8 +48,8 @@ function assertMainTreeAccepts(root, touched) {
 }
 
 function warnIfDepsChanged(touched) {
-  if (!touched.some((f) => f === 'package.json' || f === 'package-lock.json')) return;
-  process.stdout.write('\n! esta branch altera dependencias — node_modules e um vinculo para a raiz.\n');
+  if (!touched.some((f) => ['package.json', 'package-lock.json'].includes(path.posix.basename(f)))) return;
+  process.stdout.write('\n! esta branch altera dependencias — node_modules e um vinculo para a arvore principal.\n');
   process.stdout.write('  Rode "npm ci" na arvore principal depois do merge.\n');
 }
 
@@ -79,7 +79,7 @@ function runGates({ dir }, { skipTests }) {
       process.stdout.write(`\n> ${gate.label}: PULADO por --skip-tests\n`);
       continue;
     }
-    run(gate.cmd, { cwd: dir, label: gate.label });
+    run(gate.cmd, { cwd: gate.cwd, label: gate.label });
   }
 }
 

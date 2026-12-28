@@ -73,7 +73,7 @@ function main() {
       '',
       `worktree : ${dir}`,
       `branch   : ${branch} (a partir de ${from})`,
-      `deps     : ${deps.linked ? 'vinculo para o node_modules da raiz' : `sem vinculo (${deps.reason})`}`,
+      `deps     : ${deps.linked ? `vinculo para o node_modules da arvore principal (${deps.pacotes.join(', ')})` : `sem vinculo (${deps.reason})`}`,
       '',
       'Abra o agente numa janela dedicada:',
       `  cd "${dir}" && claude`,

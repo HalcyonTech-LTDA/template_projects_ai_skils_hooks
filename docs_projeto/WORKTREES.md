@@ -62,7 +62,8 @@ juntos entram em fila em vez de disputar o indice. O lock guarda o dono, expira 
 ### Portoes detectados, nao fixos
 
 Do `package.json` do worktree: script `typecheck` (ou `tsconfig.json` -> `npx tsc
---noEmit`) e script `test`. Sem `package.json` ou sem `node_modules`, nenhum portao
+--noEmit`) e script `test`. Sem `package.json` na raiz, valem as pastas de primeiro nivel
+que tenham um (ex.: `app/`), cada uma com seus portoes. Sem nenhum pacote ou sem `node_modules`, nenhum portao
 roda e isso e reportado — e o caso de um repositorio so de documentacao.
 
 ### A arvore principal nao precisa estar limpa
@@ -73,9 +74,9 @@ para o erro sair legivel.
 
 ### `node_modules` e vinculo, nao copia
 
-Junction no Windows (sem exigir admin), symlink de diretorio no resto. Custo zero
+Um vinculo por pacote. Junction no Windows (sem exigir admin), symlink de diretorio no resto. Custo zero
 de disco. O preco: uma branch que altere `package.json` esta testando contra as
-dependencias da raiz — o script avisa quando detecta.
+dependencias da arvore principal — o script avisa quando detecta.
 
 ### MAX_PATH
 
