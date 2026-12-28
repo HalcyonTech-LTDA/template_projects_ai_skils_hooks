@@ -67,6 +67,12 @@ function lerJson(p) {
   return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
+/** Os repos trocaram installed_version.json pelo campo version do plugin.json. */
+function lerVersao(dir) {
+  const antigo = path.join(dir, 'installed_version.json');
+  return lerJson(fs.existsSync(antigo) ? antigo : path.join(dir, 'plugin.json')).version;
+}
+
 function lerLock() {
   if (!fs.existsSync(LOCK_PATH)) return { version: 1, plugins: {} };
   return lerJson(LOCK_PATH);
@@ -274,7 +280,7 @@ function preparar(curto, tmp, lock) {
   const repo = REPOS[curto];
   console.log(`clone ${repo}`);
   const plugin = { curto, repo, ...clonar(repo, tmp) };
-  const versao = lerJson(path.join(plugin.dir, 'installed_version.json')).version;
+  const versao = lerVersao(plugin.dir);
   return { plugin, versao, plano: planejar(plugin, lock) };
 }
 
