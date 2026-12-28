@@ -45,7 +45,7 @@ Se o repositorio tiver atalhos em `package.json`, prefira-os:
 - O usuario pede explicitamente worktree/isolamento para uma tarefa.
 
 - A skill `/issue`, sempre: toda implementacao de issue roda num worktree e volta pelo
-  merge do PR, nao pelo `merge.mjs` (secao 4.3 dela).
+  merge do PR, nao pelo `merge.mjs` (F5.1 e F8 dela).
 
 ## Quando NAO usar
 
@@ -105,7 +105,8 @@ Worktree fechado e branch apagada. Worktree orfao nao some sozinho.
 
 ## Portoes
 
-Detectados a partir do `package.json` do worktree:
+Detectados a partir do `package.json` do worktree. Sem um na raiz, valem as pastas de
+primeiro nivel que tenham (ex.: `app/`), cada uma com seus portoes e seu vinculo `node_modules`:
 
 | Situacao | O que roda |
 |---|---|
